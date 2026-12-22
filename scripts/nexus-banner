@@ -1,23 +1,23 @@
-
 #!/usr/bin/env bash
 
 # ==========================================================
 # NEXUS SSH WORKSTATION2
 # Premium Ubuntu Cloud Workstation2
-# Owner: 𝖫𝗂𝗈𝗇𝖾𝗅𝗅𝖺 ꕤ Ｆｌｏｒｅｔｔｅ
+# Owner: 𝕬𝒏𝒂𝒃𝒆𝒍𝒍𝒂 𐙚 𝑴𝒂𝒊𝒔𝒊𝒆 𝓥𝒆𝒓𝒂
 # ==========================================================
 
 # Tampilkan hanya pada interactive terminal
 [[ $- == *i* ]] || return 0 2>/dev/null || exit 0
 
-# Terminal colors
+# Terminal colors (new palette: teal / gold / magenta)
 RESET='\033[0m'
 BOLD='\033[1m'
 DIM='\033[2m'
-CYAN='\033[1;36m'
-PURPLE='\033[1;35m'
-GREEN='\033[1;32m'
-YELLOW='\033[1;33m'
+TEAL='\033[1;36m'
+GOLD='\033[1;33m'
+MAGENTA='\033[1;35m'
+LIME='\033[1;32m'
+BLUE='\033[1;34m'
 WHITE='\033[1;37m'
 GRAY='\033[0;90m'
 
@@ -116,104 +116,87 @@ fi
 
 KERNEL_VERSION="$(uname -r)"
 ARCHITECTURE="$(uname -m)"
-
+UPTIME_INFO="$(uptime -p 2>/dev/null || echo 'Unavailable')"
 
 clear 2>/dev/null
 
 # ==========================================================
-# NEXUS ASCII LOGO
-# GANTI BAGIAN INI JIKA INGIN MENGUBAH ASCII
+# NEXUS ASCII LOGO (new palette: teal/gold)
 # ==========================================================
 
-
-
-
-
 NEXUS_ASCII="
-${PURPLE}███╗   ██╗${RESET}${WHITE}███████╗${RESET}${PURPLE}██╗  ██╗${RESET}${WHITE}██╗   ██╗${RESET}${PURPLE}███████╗${RESET}
-${PURPLE}████╗  ██║${RESET}${WHITE}██╔════╝${RESET}${PURPLE}╚██╗██╔╝${RESET}${WHITE}██║   ██║${RESET}${PURPLE}██╔════╝${RESET}
-${PURPLE}██╔██╗ ██║${RESET}${WHITE}█████╗  ${RESET}${PURPLE} ╚███╔╝ ${RESET}${WHITE}██║   ██║${RESET}${PURPLE}███████╗${RESET}
-${PURPLE}██║╚██╗██║${RESET}${WHITE}██╔══╝  ${RESET}${PURPLE} ██╔██╗ ${RESET}${WHITE}██║   ██║${RESET}${PURPLE}╚════██║${RESET}
-${PURPLE}██║ ╚████║${RESET}${WHITE}███████╗${RESET}${PURPLE}██╔╝ ██╗${RESET}${WHITE}╚██████╔╝${RESET}${PURPLE}███████║${RESET}
-${PURPLE}╚═╝  ╚═══╝${RESET}${WHITE}╚══════╝${RESET}${PURPLE}╚═╝  ╚═╝${RESET}${WHITE} ╚═════╝ ${RESET}${PURPLE}╚══════╝${RESET}
+${TEAL}███╗   ██╗${RESET}${GOLD}███████╗${RESET}${TEAL}██╗  ██╗${RESET}${GOLD}██║   ██║${RESET}${TEAL}███████╗${RESET}
+${TEAL}████╗  ██║${RESET}${GOLD}██╔════╝${RESET}${TEAL}╚██╗██╔╝${RESET}${GOLD}██║   ██║${RESET}${TEAL}██╔════╝${RESET}
+${TEAL}██╔██╗ ██║${RESET}${GOLD}█████╗  ${RESET}${TEAL} ╚███╔╝ ${RESET}${GOLD}██║   ██║${RESET}${TEAL}███████╗${RESET}
+${TEAL}██║╚██╗██║${RESET}${GOLD}██╔══╝  ${RESET}${TEAL} ██╔██╗ ${RESET}${GOLD}██║   ██║${RESET}${TEAL}╚════██║${RESET}
+${TEAL}██║ ╚████║${RESET}${GOLD}███████╗${RESET}${TEAL}██╔╝ ██╗${RESET}${GOLD}╚██████╔╝${RESET}${TEAL}███████║${RESET}
+${TEAL}╚═╝  ╚═══╝${RESET}${GOLD}╚══════╝${RESET}${TEAL}╚═╝  ╚═╝${RESET}${GOLD} ╚═════╝ ${RESET}${TEAL}╚══════╝${RESET}
 ${RESET}
 "
 
-
-# ==========================================================
-# DISPLAY ASCII
-# ==========================================================
-
 printf "\n%b\n" "$NEXUS_ASCII"
 
-# ==========================================================
-# BRAND INFORMATION
-# ==========================================================
-
-printf "             ${WHITE}${BOLD}SSH WORKSTATION2${RESET}\n"
-printf "\n"
-printf "  ${WHITE}${BOLD}Premium Ubuntu Cloud Workstation2${RESET}\n"
-printf "  ${PURPLE}By 𝖫𝗂𝗈𝗇𝖾𝗅𝗅𝖺 ꕤ 𝖥𝗅𝗈𝗋𝖾𝗍𝗍𝖾${RESET}\n"
+printf "             ${GOLD}${BOLD}SSH WORKSTATION2${RESET}\n"
 printf "\n"
 
+# ==========================================================
+# OWNER INFORMATION (moved to top)
+# ==========================================================
 
+printf "  ${MAGENTA}${BOLD}Premium Ubuntu Cloud Workstation2${RESET}\n"
+printf "  ${MAGENTA}Owner   : ${WHITE}𝕬𝒏𝒂𝒃𝒆𝒍𝒍𝒂 𐙚 𝑴𝒂𝒊𝒔𝒊𝒆 𝓥𝒆𝒓𝒂${RESET}\n"
+printf "  ${MAGENTA}Telegram: ${WHITE}@anabellamaisie${RESET}\n"
+printf "  ${MAGENTA}WhatsApp: ${WHITE}6283823597841${RESET}\n"
+printf "\n"
+
+# ==========================================================
+# QUICK COMMANDS (moved up, before system info)
+# ==========================================================
+
+printf "  ${GOLD}${BOLD}QUICK COMMANDS${RESET}\n"
+printf "  ${LIME}cl${RESET}         Start Claude Code\n"
+printf "  ${LIME}projects${RESET}   Open project directory\n"
+printf "  ${LIME}tmux${RESET}       Manage terminal sessions\n"
+printf "  ${LIME}sysinfo${RESET}    Show system information\n"
+printf "\n"
 
 # ==========================================================
 # SYSTEM INFORMATION
 # ==========================================================
 
-printf "  ${BOLD}${CYAN}SYSTEM INFORMATION${RESET}\n"
-printf "  ${WHITE}• Host        : ${CYAN}NEXUS Cloud Workstation2${RESET}\n"
-printf "  ${WHITE}• OS          : ${GREEN}%s${RESET}\n" "$OS_NAME"
-printf "  ${WHITE}• Architecture: ${GREEN}%s${RESET}\n" "$ARCHITECTURE"
-printf "  ${WHITE}• Region      : ${PURPLE}%s${RESET}\n" "$SERVER_REGION"
-printf "  ${WHITE}• Region ID   : ${PURPLE}%s${RESET}\n" "$REGION_ID"
-printf "  ${WHITE}• Timezone    : ${YELLOW}%s${RESET}\n" "$SERVER_TIMEZONE"
-printf "  ${WHITE}• Replica ID  : ${YELLOW}%s${RESET}\n" "$REPLICA_ID"
-printf "  ${WHITE}• Detection   : ${GRAY}%s${RESET}\n" "$REGION_SOURCE"
-printf "  ${WHITE}• Node.js     : ${GREEN}%s${RESET}\n" "$NODE_VERSION"
-printf "  ${WHITE}• Python      : ${GREEN}%s${RESET}\n" "$PYTHON_VERSION"
-printf "  ${WHITE}• Access      : ${CYAN}SSH / Nexus TCP Proxy${RESET}\n"
-
-
-# ==========================================================
-# AVAILABLE FEATURES
-# ==========================================================
-
-printf "  ${YELLOW}AVAILABLE FEATURES${RESET}\n"
-printf "  ${GREEN}✓${RESET} Ubuntu Cloud Environment\n"
-printf "  ${GREEN}✓${RESET} SSH Remote Terminal\n"
-printf "  ${GREEN}✓${RESET} Node.js & Python Development\n"
-printf "  ${GREEN}✓${RESET} Claude Code Ready (jika dikonfigurasi)\n"
-printf "  ${GREEN}✓${RESET} TMUX Session Support\n"
+printf "  ${BOLD}${BLUE}SYSTEM INFORMATION${RESET}\n"
+printf "  ${WHITE}Host          ${GRAY}›${RESET} ${TEAL}NEXUS Cloud Workstation2${RESET}\n"
+printf "  ${WHITE}OS            ${GRAY}›${RESET} ${LIME}%s${RESET}\n" "$OS_NAME"
+printf "  ${WHITE}Kernel        ${GRAY}›${RESET} ${LIME}%s${RESET}\n" "$KERNEL_VERSION"
+printf "  ${WHITE}Architecture  ${GRAY}›${RESET} ${LIME}%s${RESET}\n" "$ARCHITECTURE"
+printf "  ${WHITE}Region        ${GRAY}›${RESET} ${MAGENTA}%s${RESET}\n" "$SERVER_REGION"
+printf "  ${WHITE}Region ID     ${GRAY}›${RESET} ${MAGENTA}%s${RESET}\n" "$REGION_ID"
+printf "  ${WHITE}Timezone      ${GRAY}›${RESET} ${GOLD}%s${RESET}\n" "$SERVER_TIMEZONE"
+printf "  ${WHITE}Uptime        ${GRAY}›${RESET} ${GOLD}%s${RESET}\n" "$UPTIME_INFO"
+printf "  ${WHITE}Replica ID    ${GRAY}›${RESET} ${GOLD}%s${RESET}\n" "$REPLICA_ID"
+printf "  ${WHITE}Detection     ${GRAY}›${RESET} ${GRAY}%s${RESET}\n" "$REGION_SOURCE"
+printf "  ${WHITE}Node.js       ${GRAY}›${RESET} ${LIME}%s${RESET}\n" "$NODE_VERSION"
+printf "  ${WHITE}Python        ${GRAY}›${RESET} ${LIME}%s${RESET}\n" "$PYTHON_VERSION"
+printf "  ${WHITE}Access        ${GRAY}›${RESET} ${TEAL}SSH / Nexus TCP Proxy${RESET}\n"
 printf "\n"
 
 # ==========================================================
-# QUICK COMMANDS
+# AVAILABLE FEATURES (moved to bottom, before footer)
 # ==========================================================
 
-printf "  ${YELLOW}QUICK COMMANDS${RESET}\n"
-printf "  ${GREEN}cl${RESET}         Start Claude Code\n"
-printf "  ${GREEN}projects${RESET}   Open project directory\n"
-printf "  ${GREEN}tmux${RESET}       Manage terminal sessions\n"
-printf "  ${GREEN}sysinfo${RESET}    Show system information\n"
+printf "  ${GOLD}${BOLD}AVAILABLE FEATURES${RESET}\n"
+printf "  ${LIME}✓${RESET} Ubuntu Cloud Environment\n"
+printf "  ${LIME}✓${RESET} SSH Remote Terminal\n"
+printf "  ${LIME}✓${RESET} Node.js & Python Development\n"
+printf "  ${LIME}✓${RESET} Claude Code Ready (jika dikonfigurasi)\n"
+printf "  ${LIME}✓${RESET} TMUX Session Support\n"
 printf "\n"
 
 # ==========================================================
-# OWNER INFORMATION
+# PROMOTION / FOOTER
 # ==========================================================
 
-printf "  ${YELLOW}OWNER INFORMATION${RESET}\n"
-printf "  ${WHITE}Pemilik : 𝖫𝗂𝗈𝗇𝖾𝗅𝗅𝖺 ꕤ 𝖥𝗅𝗈𝗋𝖾𝗍𝗍𝖾${RESET}\n"
-printf "  ${WHITE}Telegram: @lionellanov${RESET}\n"
-printf "  ${WHITE}WhatsApp: 6283823597841${RESET}\n"
+printf "  ${MAGENTA}${BOLD}Nyari Nat? pm aja kontak di atas!${RESET}\n"
 printf "\n"
-
-# ==========================================================
-# PROMOTION
-# ==========================================================
-
-printf "  ${PURPLE}${BOLD}Nyari Nat? pm aja kontak di atas!${RESET}\n"
-printf "\n"
-printf "  ${GRAY}Copyright & Managed by 𝖫𝗂𝗈𝗇𝖾𝗅𝗅𝖺 ꕤ 𝖥𝗅𝗈𝗋𝖾𝗍𝗍𝖾${RESET}\n"
+printf "  ${GRAY}Copyright & Managed by 𝕬𝒏𝒂𝒃𝒆𝒍𝒍𝒂 𐙚 𝑴𝒂𝒊𝒔𝒊𝒆 𝓥𝒆𝒓𝒂${RESET}\n"
 printf "\n"
